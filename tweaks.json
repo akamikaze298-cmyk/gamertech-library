@@ -1,0 +1,838 @@
+{
+ "version": "1.0.0",
+ "tweaks": [
+  {
+   "id": "power-ultimate",
+   "cat": "power",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "План «Максимальная производительность»",
+    "en": "Ultimate Performance power plan"
+   },
+   "desc": {
+    "ru": "Создаёт и включает скрытый план электропитания «Максимальная производительность» — CPU не сбрасывает частоты в играх.",
+    "en": "Creates and activates the hidden Ultimate Performance power plan — CPU won't downclock in games."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "$g=(powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 | Select-String -Pattern '[a-f0-9]{8}-([a-f0-9]{4}-){3}[a-f0-9]{12}').Matches[0].Value; powercfg /setactive $g"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e"
+    }
+   ]
+  },
+  {
+   "id": "proc-max-ac",
+   "cat": "power",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "CPU 100% мощности по сети",
+    "en": "CPU 100% power on AC"
+   },
+   "desc": {
+    "ru": "Максимальный процент процессора = 100 при питании от розетки.",
+    "en": "Maximum processor state = 100% when plugged in."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "powercfg",
+     "args": [
+      "/setacvalueindex",
+      "scheme_current",
+      "sub_processor",
+      "PROCTHROTTLEMAX",
+      "100"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "powercfg",
+     "args": [
+      "/setactive",
+      "scheme_current"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monitor-never",
+   "cat": "power",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Экран не гаснет",
+    "en": "Monitor never turns off (AC)"
+   },
+   "desc": {
+    "ru": "Экран не будет отключаться при питании от сети.",
+    "en": "Screen won't turn off on AC power."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "powercfg",
+     "args": [
+      "/change",
+      "monitor-timeout-ac",
+      "0"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "powercfg",
+     "args": [
+      "/change",
+      "monitor-timeout-ac",
+      "15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hibernate-off",
+   "cat": "power",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить гибернацию",
+    "en": "Disable hibernation"
+   },
+   "desc": {
+    "ru": "Освобождает на диске место, равное объёму ОЗУ (у тебя ~32 ГБ). Быстрый запуск тоже отключится — для игрового ПК это плюс (драйверы всегда свежие).",
+    "en": "Frees disk space equal to your RAM size (~32 GB). Fast Startup gets disabled too — a plus for a gaming rig (fresh driver state every boot)."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "powercfg",
+     "args": [
+      "/h",
+      "off"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "powercfg",
+     "args": [
+      "/h",
+      "on"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fast-startup-off",
+   "cat": "power",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить быстрый запуск",
+    "en": "Disable Fast Startup"
+   },
+   "desc": {
+    "ru": "Полное выключение вместо гибридного — меньше сюрпризов с драйверами после переустановки.",
+    "en": "Full shutdown instead of hybrid — fewer driver surprises after reboots."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+     "name": "HiberbootEnabled",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "game-dvr-off",
+   "cat": "gaming",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Выключить GameDVR / запись фона",
+    "en": "Disable GameDVR / background recording"
+   },
+   "desc": {
+    "ru": "Xbox Game Bar перестанет писать фон — минус фоновая нагрузка и микрофризы.",
+    "en": "Stops background recording — less overhead and micro-stutter."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+     "name": "AllowGameDVR",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\System\\GameConfigStore",
+     "name": "GameDVR_Enabled",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "game-mode-on",
+   "cat": "gaming",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Игровой режим Windows",
+    "en": "Windows Game Mode ON"
+   },
+   "desc": {
+    "ru": "Приоритет играющим процессам, пауза фоновых задач во время игры.",
+    "en": "Prioritizes game processes, pauses background work during games."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\GameBar",
+     "name": "AutoGameModeEnabled",
+     "value": "1",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "hags-on",
+   "cat": "gaming",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Аппаратное планирование GPU (HAGS)",
+    "en": "Hardware GPU Scheduling (HAGS)"
+   },
+   "desc": {
+    "ru": "GPU сам управляет потоками — снижает задержку кадров на RX 6800 XT.",
+    "en": "GPU manages frame scheduling — lower latency on RX 6800 XT."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+     "name": "HwSchMode",
+     "value": "2",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "xbox-overlay-remove",
+   "cat": "gaming",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Удалить Xbox Game Bar (Appx)",
+    "en": "Remove Xbox Game Bar app"
+   },
+   "desc": {
+    "ru": "Убирает лишний overlay-компонент. Можно вернуть из Microsoft Store.",
+    "en": "Removes the overlay component. Reinstallable from Microsoft Store."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.XboxGamingOverlay"
+    },
+    {
+     "type": "appx",
+     "name": "Microsoft.Xbox.TCUI",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "dark-theme",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Тёмная тема",
+    "en": "Dark theme"
+   },
+   "desc": {
+    "ru": "Тёмное оформление системы — в стиле GAMERTECH, разумеется.",
+    "en": "Dark system theme — GAMERTECH style, obviously."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+     "name": "AppsUseLightTheme",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+     "name": "SystemUsesLightTheme",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "transparency-off",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Без прозрачности",
+    "en": "No transparency effects"
+   },
+   "desc": {
+    "ru": "Отключает размытие и прозрачность — чуть меньше нагрузки на GPU.",
+    "en": "Disables blur/transparency — slightly less GPU load."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+     "name": "EnableTransparency",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "animations-off",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Без анимаций окон",
+    "en": "No window animations"
+   },
+   "desc": {
+    "ru": "Убирает анимации сворачивания и меню — интерфейс становится отзывчивее.",
+    "en": "Removes minimize/menu animations — the UI feels snappier."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Desktop\\WindowMetrics",
+     "name": "MinAnimate",
+     "value": "0",
+     "vtype": "REG_SZ"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "TaskbarAnimations",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "visualfx-perf",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Визуальные эффекты: максимум производительности",
+    "en": "Visual FX: best performance"
+   },
+   "desc": {
+    "ru": "Выставляет режим «настроить для производительности» (тени, сглаживание и т.д. — off).",
+    "en": "Sets 'adjust for best performance' (shadows, smoothing off)."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+     "name": "VisualFXSetting",
+     "value": "2",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "mouse-precision-off",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить «повышенную точность указателя»",
+    "en": "Disable enhance pointer precision"
+   },
+   "desc": {
+    "ru": "Прицел становится 1:1 — must have для шутеров.",
+    "en": "Aim becomes 1:1 — a must for shooters."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Mouse",
+     "name": "MouseSpeed",
+     "value": "0",
+     "vtype": "REG_SZ"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Mouse",
+     "name": "MouseThreshold1",
+     "value": "0",
+     "vtype": "REG_SZ"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Mouse",
+     "name": "MouseThreshold2",
+     "value": "0",
+     "vtype": "REG_SZ"
+    }
+   ]
+  },
+  {
+   "id": "numlock-on",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "NumLock включён при загрузке",
+    "en": "NumLock ON at boot"
+   },
+   "desc": {
+    "ru": "NumLock всегда активен при старте системы.",
+    "en": "NumLock always on at startup."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Keyboard",
+     "name": "InitialKeyboardIndicators",
+     "value": "2",
+     "vtype": "REG_SZ"
+    }
+   ]
+  },
+  {
+   "id": "file-ext-show",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Показывать расширения файлов",
+    "en": "Show file extensions"
+   },
+   "desc": {
+    "ru": "Видно .exe, .dll и т.д. — полезно и безопасно.",
+    "en": "See .exe/.dll — useful and safer."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "HideFileExt",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "explorer-thispc",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Проводник открывается в «Этот компьютер»",
+    "en": "Explorer opens to This PC"
+   },
+   "desc": {
+    "ru": "Меньше мусора в «Быстром доступе».",
+    "en": "No quick-access clutter."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "LaunchTo",
+     "value": "1",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "classic-context-menu",
+   "cat": "system",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Классическое контекстное меню",
+    "en": "Classic context menu (Win11)"
+   },
+   "desc": {
+    "ru": "Полное контекстное меню без «Показать дополнительно». Откат: удалить ключ + перезапуск проводника.",
+    "en": "Full context menu without 'Show more options'. Undo: remove key + restart explorer."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "New-Item -Path 'HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32' -Force | Out-Null"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "Remove-Item -Path 'HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}' -Recurse -Force -ErrorAction SilentlyContinue"
+    }
+   ]
+  },
+  {
+   "id": "sysmain-off",
+   "cat": "system",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить SysMain (Superfetch)",
+    "en": "Disable SysMain (Superfetch)"
+   },
+   "desc": {
+    "ru": "На NVMe + 32 ГБ RAM он только вредит: лишняя активность диска и CPU. Откат: авто.",
+    "en": "On NVMe + 32 GB RAM it only hurts: extra disk/CPU activity. Revert: auto."
+   },
+   "actions": [
+    {
+     "type": "service",
+     "name": "SysMain",
+     "startup": "disabled"
+    }
+   ],
+   "undo": [
+    {
+     "type": "service",
+     "name": "SysMain",
+     "startup": "auto"
+    }
+   ]
+  },
+  {
+   "id": "search-indexing-off",
+   "cat": "system",
+   "risk": "risky",
+   "intensity": 3,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить индексацию Windows Search",
+    "en": "Disable Windows Search indexing"
+   },
+   "desc": {
+    "ru": "Минус фоновая нагрузка на диск и CPU. Минус: поиск в меню Пуск станет медленным. На свой страх и риск.",
+    "en": "Less background disk/CPU load. Downside: Start-menu search gets slower. On your own risk."
+   },
+   "actions": [
+    {
+     "type": "service",
+     "name": "WSearch",
+     "startup": "disabled"
+    }
+   ],
+   "undo": [
+    {
+     "type": "service",
+     "name": "WSearch",
+     "startup": "auto"
+    }
+   ]
+  },
+  {
+   "id": "nagle-off",
+   "cat": "network",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Выключить алгоритм Нейгла",
+    "en": "Disable Nagle's algorithm"
+   },
+   "desc": {
+    "ru": "Меньше задержка пакетов в играх: TcpAckFrequency=1 и TCPNoDelay=1 для всех сетевых адаптеров.",
+    "en": "Lower packet latency in games: sets TcpAckFrequency=1 and TCPNoDelay=1 on all adapters."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Set-ItemProperty -Path $_.PSPath -Name TcpAckFrequency -Value 1 -Type DWord -Force; Set-ItemProperty -Path $_.PSPath -Name TCPNoDelay -Value 1 -Type DWord -Force }"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "Get-ChildItem 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces' | ForEach-Object { Remove-ItemProperty -Path $_.PSPath -Name TcpAckFrequency,TCPNoDelay -Force -ErrorAction SilentlyContinue }"
+    }
+   ]
+  },
+  {
+   "id": "net-throttling-off",
+   "cat": "network",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Убрать сетевой троттлинг мультимедиа",
+    "en": "Remove multimedia network throttling"
+   },
+   "desc": {
+    "ru": "Windows режет сеть для всех приложений кроме «мультимедиа» — убираем это ограничение.",
+    "en": "Windows throttles network for non-multimedia apps — restriction removed."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+     "name": "NetworkThrottlingIndex",
+     "value": "4294967295",
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+     "name": "SystemResponsiveness",
+     "value": "10",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "dns-cloudflare",
+   "cat": "network",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "DNS Cloudflare 1.1.1.1",
+    "en": "DNS Cloudflare 1.1.1.1"
+   },
+   "desc": {
+    "ru": "Быстрый и приватный DNS для всех активных адаптеров. Откат: обратно на автоматический (DHCP).",
+    "en": "Fast private DNS on all active adapters. Undo: back to automatic (DHCP)."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "Get-NetAdapter | Where-Object Status -eq 'Up' | ForEach-Object { Set-DnsClientServerAddress -InterfaceAlias $_.Name -ServerAddresses @('1.1.1.1','1.0.0.1') -ErrorAction SilentlyContinue }"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "Get-NetAdapter | Where-Object Status -eq 'Up' | ForEach-Object { Set-DnsClientServerAddress -InterfaceAlias $_.Name -ResetServerAddresses -ErrorAction SilentlyContinue }"
+    }
+   ]
+  },
+  {
+   "id": "flush-dns",
+   "cat": "network",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Очистить кэш DNS",
+    "en": "Flush DNS cache"
+   },
+   "desc": {
+    "ru": "Разовая очистка — свежий DNS после переустановки или смены провайдера.",
+    "en": "One-time cleanup — fresh DNS after reinstall or provider change."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "ipconfig",
+     "args": [
+      "/flushdns"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tips-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить советы и предложения Windows",
+    "en": "Disable Windows tips & suggestions"
+   },
+   "desc": {
+    "ru": "Никаких «попробуйте Microsoft Edge» в меню Пуск.",
+    "en": "No 'try Microsoft Edge' in the Start menu."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "SystemPaneSuggestionsEnabled",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "SubscribedContent-338388Enabled",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "adid-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить рекламный ID",
+    "en": "Disable Advertising ID"
+   },
+   "desc": {
+    "ru": "Система не показывает таргетированную рекламу.",
+    "en": "No targeted ads from the system."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+     "name": "Enabled",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "telemetry-basic",
+   "cat": "privacy",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Телеметрия: только обязательная",
+    "en": "Telemetry: security only"
+   },
+   "desc": {
+    "ru": "Политика AllowTelemetry=0 — только критичные данные для обновлений Defender.",
+    "en": "Policy AllowTelemetry=0 — only data required for Defender updates."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+     "name": "AllowTelemetry",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "activity-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить журнал действий",
+    "en": "Disable activity history"
+   },
+   "desc": {
+    "ru": "Windows не сохраняет историю твоих действий.",
+    "en": "Windows stops saving your activity history."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+     "name": "EnableActivityFeed",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+     "name": "PublishUserActivities",
+     "value": "0",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "consumer-off",
+   "cat": "privacy",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Отключить «Consumer Features»",
+    "en": "Disable Consumer Features"
+   },
+   "desc": {
+    "ru": "Система не будет предлагать установку сторонних приложений (Candy Crush и прочие).",
+    "en": "System stops suggesting third-party app installs (Candy Crush etc.)."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+     "name": "DisableConsumerFeatures",
+     "value": "1",
+     "vtype": "REG_DWORD"
+    }
+   ]
+  },
+  {
+   "id": "temp-clean",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Очистить временные файлы",
+    "en": "Clean temp files"
+   },
+   "desc": {
+    "ru": "Чистит %TEMP% и C:\\Windows\\Temp. Разовая акция после установки.",
+    "en": "Cleans %TEMP% and C:\\Windows\\Temp. One-time action after install."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "Remove-Item \"$env:TEMP\\*\" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item 'C:\\Windows\\Temp\\*' -Recurse -Force -ErrorAction SilentlyContinue"
+    }
+   ]
+  }
+ ]
+}
