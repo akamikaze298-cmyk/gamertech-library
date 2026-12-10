@@ -1,0 +1,265 @@
+{
+ "version": "1.0.0",
+ "apps": [
+  {
+   "id": "chrome",
+   "name": "Google Chrome",
+   "cat": "browser",
+   "wingetId": "Google.Chrome",
+   "desc": {
+    "ru": "Быстрый браузер",
+    "en": "Fast browser"
+   }
+  },
+  {
+   "id": "firefox",
+   "name": "Mozilla Firefox",
+   "cat": "browser",
+   "wingetId": "Mozilla.Firefox",
+   "desc": {
+    "ru": "Альтернативный браузер",
+    "en": "Alternative browser"
+   }
+  },
+  {
+   "id": "steam",
+   "name": "Steam",
+   "cat": "gaming",
+   "wingetId": "Valve.Steam",
+   "desc": {
+    "ru": "Главная платформа игр",
+    "en": "Main gaming platform"
+   }
+  },
+  {
+   "id": "epic",
+   "name": "Epic Games Launcher",
+   "cat": "gaming",
+   "wingetId": "EpicGames.EpicGamesLauncher",
+   "desc": {
+    "ru": "Бесплатные игры каждую неделю",
+    "en": "Free games every week"
+   }
+  },
+  {
+   "id": "gog",
+   "name": "GOG Galaxy",
+   "cat": "gaming",
+   "wingetId": "GOG.Galaxy",
+   "desc": {
+    "ru": "Без DRM, классика",
+    "en": "DRM-free classics"
+   }
+  },
+  {
+   "id": "ubisoft",
+   "name": "Ubisoft Connect",
+   "cat": "gaming",
+   "wingetId": "Ubisoft.Connect",
+   "desc": {
+    "ru": "Игры Ubisoft",
+    "en": "Ubisoft games"
+   }
+  },
+  {
+   "id": "discord",
+   "name": "Discord",
+   "cat": "social",
+   "wingetId": "Discord.Discord",
+   "desc": {
+    "ru": "Общение с командой",
+    "en": "Team chat"
+   }
+  },
+  {
+   "id": "obs",
+   "name": "OBS Studio",
+   "cat": "media",
+   "wingetId": "Obs.OBS-Studio",
+   "desc": {
+    "ru": "Запись и стримы",
+    "en": "Recording & streaming"
+   }
+  },
+  {
+   "id": "7zip",
+   "name": "7-Zip",
+   "cat": "tools",
+   "wingetId": "7zip.7zip",
+   "desc": {
+    "ru": "Архиватор",
+    "en": "Archiver"
+   }
+  },
+  {
+   "id": "vc-redist-x64",
+   "name": "VC++ Redist 2015-2022 x64",
+   "cat": "runtime",
+   "wingetId": "Microsoft.VCRedist.2015+.x64",
+   "desc": {
+    "ru": "ОБЯЗАТЕЛЬНО для большинства игр",
+    "en": "REQUIRED for most games"
+   }
+  },
+  {
+   "id": "vc-redist-x86",
+   "name": "VC++ Redist 2015-2022 x86",
+   "cat": "runtime",
+   "wingetId": "Microsoft.VCRedist.2015+.x86",
+   "desc": {
+    "ru": "ОБЯЗАТЕЛЬНО для большинства игр",
+    "en": "REQUIRED for most games"
+   }
+  },
+  {
+   "id": "dx-runtime",
+   "name": "DirectX End-User Runtimes",
+   "cat": "runtime",
+   "url": "https://www.microsoft.com/download/details.aspx?id=35",
+   "desc": {
+    "ru": "Старые DX-библиотеки для игр",
+    "en": "Legacy DX libraries for games"
+   }
+  },
+  {
+   "id": "cpuz",
+   "name": "CPU-Z",
+   "cat": "tools",
+   "wingetId": "CPUID.CPU-Z",
+   "desc": {
+    "ru": "Информация о CPU/RAM",
+    "en": "CPU/RAM info"
+   }
+  },
+  {
+   "id": "gpuz",
+   "name": "GPU-Z",
+   "cat": "tools",
+   "wingetId": "TechPowerUp.GPU-Z",
+   "desc": {
+    "ru": "Информация о видеокарте",
+    "en": "GPU info"
+   }
+  },
+  {
+   "id": "hwinfo",
+   "name": "HWiNFO64",
+   "cat": "tools",
+   "wingetId": "REALiX.HWiNFO",
+   "desc": {
+    "ru": "Все датчики системы (температуры, ватты)",
+    "en": "All system sensors (temps, power)"
+   }
+  },
+  {
+   "id": "afterburner",
+   "name": "MSI Afterburner",
+   "cat": "tools",
+   "wingetId": "MSI.Afterburner",
+   "desc": {
+    "ru": "Разгон + оверлей FPS",
+    "en": "OC + FPS overlay"
+   }
+  },
+  {
+   "id": "everything",
+   "name": "Everything",
+   "cat": "tools",
+   "wingetId": "voidtools.Everything",
+   "desc": {
+    "ru": "Мгновенный поиск файлов",
+    "en": "Instant file search"
+   }
+  },
+  {
+   "id": "vlc",
+   "name": "VLC",
+   "cat": "media",
+   "wingetId": "VideoLAN.VLC",
+   "desc": {
+    "ru": "Видеоплеер",
+    "en": "Video player"
+   }
+  },
+  {
+   "id": "potplayer",
+   "name": "PotPlayer",
+   "cat": "media",
+   "wingetId": "Daum.PotPlayer",
+   "desc": {
+    "ru": "Продвинутый плеер",
+    "en": "Advanced player"
+   }
+  },
+  {
+   "id": "sharex",
+   "name": "ShareX",
+   "cat": "tools",
+   "wingetId": "ShareX.ShareX",
+   "desc": {
+    "ru": "Скриншоты и запись экрана",
+    "en": "Screenshots & screen record"
+   }
+  },
+  {
+   "id": "notepadpp",
+   "name": "Notepad++",
+   "cat": "tools",
+   "wingetId": "Notepad++.Notepad++",
+   "desc": {
+    "ru": "Продвинутый блокнот",
+    "en": "Advanced editor"
+   }
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "cat": "dev",
+   "wingetId": "Git.Git",
+   "desc": {
+    "ru": "Система контроля версий",
+    "en": "Version control"
+   }
+  },
+  {
+   "id": "nodejs",
+   "name": "Node.js LTS",
+   "cat": "dev",
+   "wingetId": "OpenJS.NodeJS.LTS",
+   "desc": {
+    "ru": "JavaScript runtime",
+    "en": "JavaScript runtime"
+   }
+  },
+  {
+   "id": "amd-chipset",
+   "name": "AMD Chipset Drivers",
+   "cat": "driver",
+   "url": "https://www.amd.com/en/support",
+   "desc": {
+    "ru": "Драйвер чипсета для AM5 — с сайта AMD (ручная установка)",
+    "en": "AM5 chipset driver — from AMD site (manual)"
+   }
+  },
+  {
+   "id": "amd-adrenalin",
+   "name": "AMD Adrenalin (RX 6800 XT)",
+   "cat": "driver",
+   "url": "https://www.amd.com/en/support",
+   "desc": {
+    "ru": "Драйвер видеокарты с сайта AMD",
+    "en": "GPU driver from AMD site"
+   }
+  },
+  {
+   "id": "nvidia-driver",
+   "name": "NVIDIA Driver",
+   "cat": "driver",
+   "url": "https://www.nvidia.com/download/index.aspx",
+   "desc": {
+    "ru": "Драйвер для карт NVIDIA",
+    "en": "Driver for NVIDIA cards"
+   }
+  }
+ ]
+}
