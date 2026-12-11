@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "2.0.0",
  "tweaks": [
   {
    "id": "power-ultimate",
@@ -833,6 +833,1979 @@
      "script": "Remove-Item \"$env:TEMP\\*\" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item 'C:\\Windows\\Temp\\*' -Recurse -Force -ErrorAction SilentlyContinue"
     }
    ]
+  },
+  {
+   "id": "usb-suspend-off",
+   "cat": "power",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "USB-подвешивание: выключить",
+    "en": "USB selective suspend: off"
+   },
+   "desc": {
+    "ru": "Запрещает Windows обесточивать USB-порты для экономии энергии — гарнитуры, MIDI-контроллеры и джойстики не будут отваливаться посреди игры.",
+    "en": "Stops Windows from powering down USB ports to save energy — headsets, MIDI controllers and gamepads will not disconnect mid-game."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0; powercfg /setdcvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0; powercfg /setactive scheme_current"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1; powercfg /setdcvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1; powercfg /setactive scheme_current"
+    }
+   ]
+  },
+  {
+   "id": "pcie-linkstate-off",
+   "cat": "power",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "PCIe Link State Power Management: выключить",
+    "en": "PCIe ASPM: off"
+   },
+   "desc": {
+    "ru": "Отключает энергосбережение шины PCI Express (ASPM) — убирает микрозадержки при обращениях к NVMe-диску и видеокарте.",
+    "en": "Disables PCI Express link power management (ASPM) — removes micro-latency when accessing NVMe drives and the GPU."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current sub_pciexpress ee12f906-d277-404b-b6da-e5fa1a576df5 0; powercfg /setdcvalueindex scheme_current sub_pciexpress ee12f906-d277-404b-b6da-e5fa1a576df5 0; powercfg /setactive scheme_current"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current sub_pciexpress ee12f906-d277-404b-b6da-e5fa1a576df5 1; powercfg /setdcvalueindex scheme_current sub_pciexpress ee12f906-d277-404b-b6da-e5fa1a576df5 2; powercfg /setactive scheme_current"
+    }
+   ]
+  },
+  {
+   "id": "disk-timeout-0",
+   "cat": "power",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Отключение дисков: никогда",
+    "en": "Hard disk shutdown: never"
+   },
+   "desc": {
+    "ru": "Жёсткий диск и HDD-хранилище не засыпают — исчезают подтормаживания при обращении к файлу после простоя.",
+    "en": "Hard disks never spin down — stutter when reading files after idle disappears."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current 0012ee47-9041-4b5d-9b77-535fba8b1442 6738e2c4-e8a5-4a42-b16a-e040e769756e 0; powercfg /setdcvalueindex scheme_current 0012ee47-9041-4b5d-9b77-535fba8b1442 6738e2c4-e8a5-4a42-b16a-e040e769756e 0; powercfg /setactive scheme_current"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current 0012ee47-9041-4b5d-9b77-535fba8b1442 6738e2c4-e8a5-4a42-b16a-e040e769756e 1200; powercfg /setdcvalueindex scheme_current 0012ee47-9041-4b5d-9b77-535fba8b1442 6738e2c4-e8a5-4a42-b16a-e040e769756e 600; powercfg /setactive scheme_current"
+    }
+   ]
+  },
+  {
+   "id": "min-proc-100",
+   "cat": "power",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Минимальное состояние CPU: 100%",
+    "en": "Minimum processor state: 100%"
+   },
+   "desc": {
+    "ru": "Процессор всегда держит максимальную частоту — нет задержек при выходе из простоя. Расходует больше энергии в покое.",
+    "en": "CPU always keeps maximum frequency — no wake-from-idle lag. Uses more power at idle."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current 54533251-82be-4824-96c1-47b60b740d00 893dee8e-2bef-41e0-89c6-b55d0929964c 100; powercfg /setdcvalueindex scheme_current 54533251-82be-4824-96c1-47b60b740d00 893dee8e-2bef-41e0-89c6-b55d0929964c 100; powercfg /setactive scheme_current"
+    }
+   ],
+   "undo": [
+    {
+     "type": "ps",
+     "script": "powercfg /setacvalueindex scheme_current 54533251-82be-4824-96c1-47b60b740d00 893dee8e-2bef-41e0-89c6-b55d0929964c 0; powercfg /setdcvalueindex scheme_current 54533251-82be-4824-96c1-47b60b740d00 893dee8e-2bef-41e0-89c6-b55d0929964c 5; powercfg /setactive scheme_current"
+    }
+   ]
+  },
+  {
+   "id": "tdr-delay",
+   "cat": "gaming",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "TdrDelay: 10 секунд",
+    "en": "TdrDelay: 10 seconds"
+   },
+   "desc": {
+    "ru": "Даёт видеокарте больше времени на тяжёлый кадр до сброса драйвера — меньше ошибок «драйвер перестал отвечать».",
+    "en": "Gives the GPU more time for heavy frames before the driver resets — fewer \"display driver stopped responding\" errors."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+     "name": "TdrDelay",
+     "value": 10,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "xbox-services-off",
+   "cat": "gaming",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Службы Xbox: отключить",
+    "en": "Xbox services: disable"
+   },
+   "desc": {
+    "ru": "Останавливает и отключает четыре фоновые службы Xbox (XblAuthManager, XblGameSave, XboxGipSvc, XboxNetApiSvc), которые почти не нужны на игровом ПК.",
+    "en": "Stops and disables four Xbox background services (XblAuthManager, XblGameSave, XboxGipSvc, XboxNetApiSvc) that a gaming PC almost never needs."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XblAuthManager",
+      "start=",
+      "disabled"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XblGameSave",
+      "start=",
+      "disabled"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XboxGipSvc",
+      "start=",
+      "disabled"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XboxNetApiSvc",
+      "start=",
+      "disabled"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XblAuthManager",
+      "start=",
+      "demand"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XblGameSave",
+      "start=",
+      "demand"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XboxGipSvc",
+      "start=",
+      "demand"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "XboxNetApiSvc",
+      "start=",
+      "demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "global-timer-res",
+   "cat": "gaming",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Точный таймер: глобально",
+    "en": "Global timer resolution"
+   },
+   "desc": {
+    "ru": "Принудительно задаёт разрешение таймера 0.5 мс для всех приложений — ровнее frametime в играх, которые с ним работают. Небольшой рост энергопотребления в покое.",
+    "en": "Forces 0.5 ms timer resolution system-wide — smoother frametime in games that use it. Slightly higher idle power draw."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel",
+     "name": "GlobalTimerResolutionRequests",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "mpo-off",
+   "cat": "gaming",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "MPO: выключить",
+    "en": "MPO: disable"
+   },
+   "desc": {
+    "ru": "Отключает Multiplane Overlay — известный источник мерцания, артефактов и микрофризов в браузерах и играх на NVIDIA/AMD.",
+    "en": "Disables Multiplane Overlay — a known source of flicker, artifacts and micro-stutters in browsers and games on NVIDIA/AMD."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm",
+     "name": "OverlayTestMode",
+     "value": 5,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "hyperv-off",
+   "cat": "gaming",
+   "risk": "risky",
+   "intensity": 3,
+   "reversible": true,
+   "title": {
+    "ru": "Hyper-V: отключить",
+    "en": "Hyper-V: disable"
+   },
+   "desc": {
+    "ru": "Убирает слой гипервизора — в некоторых играх +5-10% FPS. ВНИМАНИЕ: отключает WSL2, песочница Windows и виртуальные машины. Нужен перезапуск.",
+    "en": "Removes the hypervisor layer — +5-10% FPS in some games. WARNING: disables WSL2, Windows Sandbox and virtual machines. Reboot required."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "bcdedit.exe",
+     "args": [
+      "/set",
+      "hypervisorlaunchtype",
+      "off"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "bcdedit.exe",
+     "args": [
+      "/set",
+      "hypervisorlaunchtype",
+      "auto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "menu-show-delay",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Меню: мгновенное появление",
+    "en": "Menus: instant popup"
+   },
+   "desc": {
+    "ru": "Убирает задержку появления контекстных меню (MenuShowDelay = 0).",
+    "en": "Removes the delay before context menus appear (MenuShowDelay = 0)."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Desktop",
+     "name": "MenuShowDelay",
+     "value": "0",
+     "vtype": "REG_SZ"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "drag-fullwindow-off",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Перетаскивание окон: без содержимого",
+    "en": "Window dragging: outline only"
+   },
+   "desc": {
+    "ru": "При перетаскивании окна показывается только рамка, а не всё содержимое — окна двигаются заметно быстрее.",
+    "en": "Dragging a window shows only its outline instead of full content — windows move noticeably faster."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Desktop",
+     "name": "DragFullWindows",
+     "value": "0",
+     "vtype": "REG_SZ"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "screensaver-off",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Заставка: выключить",
+    "en": "Screensaver: off"
+   },
+   "desc": {
+    "ru": "Полностью отключает заставку — она не будет прерывать игру или рендер.",
+    "en": "Disables the screensaver entirely — it will never interrupt a game or render."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Desktop",
+     "name": "ScreenSaveActive",
+     "value": "0",
+     "vtype": "REG_SZ"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "clock-seconds",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Часы: показывать секунды",
+    "en": "Clock: show seconds"
+   },
+   "desc": {
+    "ru": "В часах на панели задач появляются секунды — удобно для записи таймлапсов и стримов.",
+    "en": "Seconds appear in the taskbar clock — handy for timelapses and streams."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "ShowSecondsInSystemClock",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "cursor-shadow-off",
+   "cat": "visual",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Тень курсора: выключить",
+    "en": "Cursor shadow: off"
+   },
+   "desc": {
+    "ru": "Убирает тень под курсором — чуть чище картинка и меньше нагрузка на отрисовку.",
+    "en": "Removes the shadow under the cursor — cleaner picture and slightly less rendering load."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Cursors",
+     "name": "CursorShadow",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "uac-off",
+   "cat": "system",
+   "risk": "risky",
+   "intensity": 3,
+   "reversible": true,
+   "title": {
+    "ru": "UAC: отключить",
+    "en": "UAC: disable"
+   },
+   "desc": {
+    "ru": "Отключает контроль учётных записей — окна подтверждения больше не появятся. НИЗКАЯ БЕЗОПАСНОСТЬ, нужен перезапуск. Только для доверенного домашнего ПК.",
+    "en": "Disables User Account Control — no more confirmation prompts. LOW SECURITY, reboot required. For trusted home PCs only."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+     "name": "EnableLUA",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "web-search-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Поиск Пуск: только локальный",
+    "en": "Start search: local only"
+   },
+   "desc": {
+    "ru": "Поиск в меню Пуск больше не отправляет запросы в Bing/веб — результаты только с компьютера, быстрее и приватнее.",
+    "en": "Start menu search no longer queries Bing/the web — results come only from your PC, faster and more private."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+     "name": "ConnectedSearchUseWeb",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+     "name": "OverMetered",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+     "name": "BingSearchEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+     "name": "DisableSearchBoxSuggestions",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "cortana-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Cortana: отключить",
+    "en": "Cortana: disable"
+   },
+   "desc": {
+    "ru": "Полностью отключает голосового помощника Cortana через политику.",
+    "en": "Fully disables the Cortana assistant via policy."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+     "name": "AllowCortana",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "lockscreen-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Экран блокировки: отключить",
+    "en": "Lock screen: disable"
+   },
+   "desc": {
+    "ru": "Убирает экран блокировки — система сразу идёт на экран входа.",
+    "en": "Removes the lock screen — the system goes straight to the sign-in screen."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+     "name": "NoLockScreen",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "autoplay-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Автозапуск медиа: отключить",
+    "en": "Autoplay: disable"
+   },
+   "desc": {
+    "ru": "Отключает автозапуск воспроизведения медиафайлов — ничего не откроется само при подключении диска.",
+    "en": "Disables autoplay of media — nothing will open by itself when a disk is connected."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+     "name": "NoDriveTypeAutoRun",
+     "value": 255,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "long-paths-on",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Длинные пути: включить",
+    "en": "Long paths: enable"
+   },
+   "desc": {
+    "ru": "Разрешает путям к файлам длиннее 260 символов — нужно для современных игр и библиотек.",
+    "en": "Allows file paths longer than 260 characters — needed for modern games and libraries."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+     "name": "LongPathsEnabled",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "search-box-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Поле поиска на панели задач: скрыть",
+    "en": "Taskbar search box: hide"
+   },
+   "desc": {
+    "ru": "Убирает большое поле поиска с панели задач — она становится чище, чуть меньше фоновой нагрузки.",
+    "en": "Removes the big search field from the taskbar — cleaner bar and slightly less background load."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "SearchboxTaskbarMode",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "widgets-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Виджеты: отключить",
+    "en": "Widgets: disable"
+   },
+   "desc": {
+    "ru": "Полностью отключает виджеты (новости, погода) на панели задач через политику.",
+    "en": "Fully disables widgets (news, weather) on the taskbar via policy."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+     "name": "AllowNewsAndInterests",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "copilot-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Copilot: отключить",
+    "en": "Copilot: disable"
+   },
+   "desc": {
+    "ru": "Убирает Copilot с панели задач и отключает ИИ-помощника через политику.",
+    "en": "Removes Copilot from the taskbar and disables the AI assistant via policy."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+     "name": "TurnOffWindowsCopilot",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "hide-taskview",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Представление задач: скрыть",
+    "en": "Task View: hide"
+   },
+   "desc": {
+    "ru": "Убирает кнопку «Представление задач» с панели задач.",
+    "en": "Removes the Task View button from the taskbar."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "ShowTaskViewButton",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "notifications-off",
+   "cat": "system",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Уведомления: отключить",
+    "en": "Notifications: disable"
+   },
+   "desc": {
+    "ru": "Отключает все всплывающие уведомления и баннеры приложений — ничего не будет отвлекать во время игры.",
+    "en": "Disables all toast notifications and app banners — nothing will distract you during a game."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+     "name": "ToastEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "onedrive-off",
+   "cat": "system",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "OneDrive: отключить",
+    "en": "OneDrive: disable"
+   },
+   "desc": {
+    "ru": "Отключает синхронизацию OneDrive политикой — диск не будет уходить в «только онлайн» и не будет жрать диск/CPU.",
+    "en": "Disables OneDrive sync via policy — the drive will not go \"online-only\" and will not eat disk/CPU."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\OneDrive",
+     "name": "DisableFileSyncNGSC",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "auto-end-tasks",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Автоматически закрывать приложения",
+    "en": "Auto-close stuck apps"
+   },
+   "desc": {
+    "ru": "Windows будет автоматически закрывать приложения, которые не отвечают при завершении работы.",
+    "en": "Windows will automatically close applications that do not respond when shutting down."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Control Panel\\Desktop",
+     "name": "AutoEndTasks",
+     "value": "1",
+     "vtype": "REG_SZ"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "proc-separation-38",
+   "cat": "system",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Приоритет процессора: 0x26",
+    "en": "CPU priority: 0x26"
+   },
+   "desc": {
+    "ru": "Классический твик Win32PrioritySeparation=38: активное окно получает бо́льшие кванты времени процессора.",
+    "en": "Classic Win32PrioritySeparation=38 tweak: the foreground window gets larger CPU time slices."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+     "name": "Win32PrioritySeparation",
+     "value": 38,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "driver-wu-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Драйверы через Windows Update: выключить",
+    "en": "Driver search via Windows Update: off"
+   },
+   "desc": {
+    "ru": "Запрещает Windows искать и устанавливать драйверы через Центр обновления — драйверы ставьте сами (AMD/NVIDIA).",
+    "en": "Stops Windows from searching and installing drivers via Windows Update — install drivers yourself (AMD/NVIDIA)."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+     "name": "SearchOrderConfig",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "wer-svc-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Отчёты об ошибках: отключить",
+    "en": "Error reporting: disable"
+   },
+   "desc": {
+    "ru": "Отключает службу WerSvc — отчёты о сбоях не будут собираться и отправлять.",
+    "en": "Disables the WerSvc service — crash reports will not be collected or sent."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "WerSvc",
+      "start=",
+      "disabled"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "WerSvc",
+      "start=",
+      "demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autoreboot-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Автоперезагрузка при сбое: выключить",
+    "en": "Auto-restart on crash: off"
+   },
+   "desc": {
+    "ru": "При синем экране система не перезагрузится сама — вы увидите код остановки и сможете прочитать его.",
+    "en": "On a blue screen the system will not restart by itself — you will see the stop code and be able to read it."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\CrashControl",
+     "name": "AutoReboot",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "storage-sense-off",
+   "cat": "system",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Контроль хранилища: выключить",
+    "en": "Storage Sense: off"
+   },
+   "desc": {
+    "ru": "Отключает автоматическую очистку временных файлов Windows — они не будут исчезать сами во время работы.",
+    "en": "Disables automatic temporary file cleanup — files will not disappear on their own while you work."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+     "name": "StorageSense",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "llmnr-off",
+   "cat": "network",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "LLMNR: выключить",
+    "en": "LLMNR: disable"
+   },
+   "desc": {
+    "ru": "Отключает многоадресный поиск имён (LLMNR/NetBIOS) — меньше сетевого шума и векторов атак.",
+    "en": "Disables multicast name resolution (LLMNR/NetBIOS) — less network noise and attack surface."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+     "name": "EnableMulticast",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "proxy-off",
+   "cat": "network",
+   "risk": "medium",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Прокси-сервер: отключить",
+    "en": "Proxy: disable"
+   },
+   "desc": {
+    "ru": "Отключает прокси-сервер, если он был включён — прямой доступ в интернет без промежуточных узлов.",
+    "en": "Disables the proxy server if one was enabled — direct internet access without intermediary nodes."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings",
+     "name": "ProxyEnable",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "winsock-reset",
+   "cat": "network",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": false,
+   "title": {
+    "ru": "Winsock: сброс",
+    "en": "Winsock: reset"
+   },
+   "desc": {
+    "ru": "Сбрасывает каталог Winsock к исходному состоянию — лечит большинство «странных» сетевых проблем. Нужен перезапуск.",
+    "en": "Resets the Winsock catalog to defaults — fixes most \"weird\" network problems. Reboot required."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "netsh.exe",
+     "args": [
+      "winsock",
+      "reset"
+     ]
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "ipv6-off",
+   "cat": "network",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "IPv6: отключить",
+    "en": "IPv6: disable"
+   },
+   "desc": {
+    "ru": "Полностью отключает протокол IPv6 — убирает лишние попытки подключения и конфликты адресации.",
+    "en": "Fully disables the IPv6 protocol — removes extra connection attempts and addressing conflicts."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+     "name": "DisabledComponents",
+     "value": 255,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "qos-off",
+   "cat": "network",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Резерв QoS: 0%",
+    "en": "QoS reserved bandwidth: 0%"
+   },
+   "desc": {
+    "ru": "Убирает скрытый резерв пропускной способности (20%) для «приоритетных» приложений — весь канал доступен играм и загрузкам.",
+    "en": "Removes the hidden bandwidth reserve (20%) for \"prioritized\" apps — the full channel is available for games and downloads."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched",
+     "name": "NonBestEffortLimit",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "location-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Геолокация: запретить",
+    "en": "Location: deny"
+   },
+   "desc": {
+    "ru": "Запрещает всем приложениям доступ к геолокации системы.",
+    "en": "Denies all apps access to system location."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+     "name": "Value",
+     "value": "Deny",
+     "vtype": "REG_SZ"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "webcam-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Камера: запретить",
+    "en": "Webcam: deny"
+   },
+   "desc": {
+    "ru": "Запрещает всем приложениям доступ к веб-камере.",
+    "en": "Denies all apps access to the webcam."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\webcam",
+     "name": "Value",
+     "value": "Deny",
+     "vtype": "REG_SZ"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "mic-off",
+   "cat": "privacy",
+   "risk": "medium",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Микрофон: запретить",
+    "en": "Microphone: deny"
+   },
+   "desc": {
+    "ru": "Запрещает всем приложениям доступ к микрофону. ВНИМАНИЕ: отключит и диктофон, и голосовой чат.",
+    "en": "Denies all apps access to the microphone. WARNING: also disables the voice recorder and voice chat."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\microphone",
+     "name": "Value",
+     "value": "Deny",
+     "vtype": "REG_SZ"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "tailored-exp-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Персонализированная реклама: выключить",
+    "en": "Tailored experiences: off"
+   },
+   "desc": {
+    "ru": "Отключает персонализированную рекламу и «персонализированные предложения» на основе данных диагностики.",
+    "en": "Disables tailored ads and \"personalized offers\" based on diagnostic data."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+     "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "diagtrack-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Диагностика (DiagTrack): отключить",
+    "en": "Diagnostics (DiagTrack): disable"
+   },
+   "desc": {
+    "ru": "Останавливает и отключает главную службу телеметрии Windows — данные о системе не собираются.",
+    "en": "Stops and disables the main Windows telemetry service — system data is no longer collected."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "DiagTrack",
+      "start=",
+      "disabled"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "stop",
+      "DiagTrack"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "DiagTrack",
+      "start=",
+      "auto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dmwappush-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Push-уведомления WAP: отключить",
+    "en": "WAP push messages: disable"
+   },
+   "desc": {
+    "ru": "Отключает службу dmwappushservice — фоновые push-сообщения системы отключаются.",
+    "en": "Disables the dmwappushservice service — background system push messages are turned off."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "dmwappushservice",
+      "start=",
+      "disabled"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "stop",
+      "dmwappushservice"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "dmwappushservice",
+      "start=",
+      "demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feedback-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Запросы отзыва: выключить",
+    "en": "Feedback requests: off"
+   },
+   "desc": {
+    "ru": "Windows больше не будет спрашивать оценку работы системы и просить отправить отзывы.",
+    "en": "Windows will no longer ask you to rate the system or request feedback to be sent."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Siuf\\Rules",
+     "name": "DoNotShowFeedbackNotifications",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "clipboard-history-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Журнал буфера обмена: выключить",
+    "en": "Clipboard history: off"
+   },
+   "desc": {
+    "ru": "Отключает сохранение истории буфера обмена (Win+V) — скопированное не хранится.",
+    "en": "Disables clipboard history (Win+V) — copied content is not stored."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Clipboard",
+     "name": "EnableClipboardHistory",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "bg-apps-off",
+   "cat": "privacy",
+   "risk": "medium",
+   "intensity": 2,
+   "reversible": true,
+   "title": {
+    "ru": "Фоновые приложения: запретить",
+    "en": "Background apps: deny"
+   },
+   "desc": {
+    "ru": "Запрет классическим приложениям UWP работать в фоне — заметно меньше фоновой активности и трафика.",
+    "en": "Denies UWP apps from running in the background — noticeably less background activity and traffic."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+     "name": "GlobalUserDisabled",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "no-recent-docs",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "История последних файлов: отключить",
+    "en": "Recent files history: off"
+   },
+   "desc": {
+    "ru": "Windows больше не хранит список недавно открывавшихся файлов и папок.",
+    "en": "Windows will no longer keep a list of recently opened files and folders."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+     "name": "NoRecentDocsHistory",
+     "value": 1,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "lockscreen-tips-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Советы на экране блокировки: выключить",
+    "en": "Lock screen tips: off"
+   },
+   "desc": {
+    "ru": "Убирает «интересные факты» и советы Windows с экрана блокировки.",
+    "en": "Removes Windows \"fun facts\" and tips from the lock screen."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "RotatingLockScreenEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "RotatingLockScreenOverlayEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "content-delivery-off",
+   "cat": "privacy",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Рекомендации и установки: выключить",
+    "en": "Suggestions & silent installs: off"
+   },
+   "desc": {
+    "ru": "Отключает автоматическую установку предлагаемых приложений и «рекомендации» в меню Пуск.",
+    "en": "Disables automatic installation of suggested apps and \"recommendations\" in the Start menu."
+   },
+   "actions": [
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "SilentInstalledAppsEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "OemPreInstalledAppsEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    },
+    {
+     "type": "reg",
+     "key": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "PreInstalledAppsEnabled",
+     "value": 0,
+     "vtype": "REG_DWORD"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "dism-cleanup",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": false,
+   "title": {
+    "ru": "Очистка хранилища компонентов (DISM)",
+    "en": "Component store cleanup (DISM)"
+   },
+   "desc": {
+    "ru": "Удаляет устаревшие компоненты обновления из WinSxS — может освободить несколько гигабайт. Занимает 5-15 минут.",
+    "en": "Removes outdated update components from WinSxS — can free several gigabytes. Takes 5-15 minutes."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "Dism.exe",
+     "args": [
+      "/online",
+      "/Cleanup-Image",
+      "/StartComponentCleanup"
+     ],
+     "timeout": 900000
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "prefetch-clear",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Очистка Prefetch",
+    "en": "Prefetch cleanup"
+   },
+   "desc": {
+    "ru": "Удаляет кэш предвыборки запуска программ (C:\\Windows\\Prefetch). После очистки первые запуски могут быть чуть медленнее.",
+    "en": "Clears the program launch prefetch cache (C:\\Windows\\Prefetch). First launches may be slightly slower afterwards."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "cmd.exe",
+     "args": [
+      "/c",
+      "del /f /q \"%SystemRoot%\\Prefetch\\*.pf\""
+     ]
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "thumbcache-clear",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Очистка кэша эскизов",
+    "en": "Thumbnail cache cleanup"
+   },
+   "desc": {
+    "ru": "Удаляет кэш эскизов картинок и видео — часто занимающий гигабайты на системном диске.",
+    "en": "Deletes the thumbnail cache for images and videos — often gigabytes on the system drive."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "cmd.exe",
+     "args": [
+      "/c",
+      "del /f /q \"%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer\\thumbcache_*.db\""
+     ]
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "recycle-clear",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Очистка корзины",
+    "en": "Recycle Bin cleanup"
+   },
+   "desc": {
+    "ru": "Опрашивает Корзину на всех дисках. ВНИМАНИЕ: удалённые файлы будут утеряны.",
+    "en": "Empties the Recycle Bin on all drives. WARNING: deleted files will be lost."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "Clear-RecycleBin -Force -ErrorAction SilentlyContinue"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "trim-on",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "TRIM: гарантированно включён",
+    "en": "TRIM: ensure enabled"
+   },
+   "desc": {
+    "ru": "Гарантирует, что команда TRIM для SSD разрешена (DisableDeleteNotify = 0) — SSD не деградирует.",
+    "en": "Guarantees the TRIM command is allowed for SSDs (DisableDeleteNotify = 0) — the SSD will not degrade."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "fsutil.exe",
+     "args": [
+      "behavior",
+      "set",
+      "DisableDeleteNotify",
+      "0"
+     ]
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "lastaccess-off",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Отметки времени доступа: выключить",
+    "en": "Last access timestamps: off"
+   },
+   "desc": {
+    "ru": "NTFS перестаёт обновлять время последнего доступа к файлам — чуть меньше дисковых операций.",
+    "en": "NTFS stops updating last access times on files — slightly fewer disk operations."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "fsutil.exe",
+     "args": [
+      "behavior",
+      "set",
+      "disablelastaccess",
+      "1"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "fsutil.exe",
+     "args": [
+      "behavior",
+      "set",
+      "disablelastaccess",
+      "0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "update-cache-clear",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 2,
+   "reversible": false,
+   "title": {
+    "ru": "Очистка кэша обновлений",
+    "en": "Update cache cleanup"
+   },
+   "desc": {
+    "ru": "Останавливает Центр обновления, удаляет загруженные пакеты из SoftwareDistribution и запускает службу обратно — часто освобождает десятки гигабайт.",
+    "en": "Stops Windows Update, deletes downloaded packages from SoftwareDistribution and restarts the service — often frees tens of gigabytes."
+   },
+   "actions": [
+    {
+     "type": "ps",
+     "script": "Stop-Service wuauserv -Force -ErrorAction SilentlyContinue; Remove-Item \"$env:SystemRoot\\SoftwareDistribution\\Download\\*\" -Recurse -Force -ErrorAction SilentlyContinue; Start-Service wuauserv -ErrorAction SilentlyContinue"
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "update-off",
+   "cat": "maintenance",
+   "risk": "medium",
+   "intensity": 3,
+   "reversible": true,
+   "title": {
+    "ru": "Центр обновления: отключить",
+    "en": "Windows Update: disable"
+   },
+   "desc": {
+    "ru": "Полностью отключает загрузку обновлений — система не будет тормозить установками в игровой сессии. Включите вручную, когда понадобится.",
+    "en": "Fully disables updates — the system will not slow down with installations during a gaming session. Enable manually when needed."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "wuauserv",
+      "start=",
+      "disabled"
+     ]
+    },
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "stop",
+      "wuauserv"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "wuauserv",
+      "start=",
+      "demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mapsbroker-off",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": true,
+   "title": {
+    "ru": "Служба карт: отключить",
+    "en": "Maps broker service: disable"
+   },
+   "desc": {
+    "ru": "Отключает MapsBroker — фоновую службу карт, которая нужна только приложению «Карты».",
+    "en": "Disables MapsBroker — the background maps service only needed by the Maps app."
+   },
+   "actions": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "mapsbroker",
+      "start=",
+      "disabled"
+     ]
+    }
+   ],
+   "undo": [
+    {
+     "type": "cmd",
+     "cmd": "sc.exe",
+     "args": [
+      "config",
+      "mapsbroker",
+      "start=",
+      "demand"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "debloat-solitaire",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Пасьянс и др. игры Microsoft",
+    "en": "Remove: Microsoft Solitaire Collection"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.MicrosoftSolitaireCollection",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-gethelp",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Приложение «Справка»",
+    "en": "Remove: Get Help"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.GetHelp",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-getstarted",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: «Начните работу» (советы Windows)",
+    "en": "Remove: Get Started (Windows tips)"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.Getstarted",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-feedbackhub",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Центр отзывов Windows",
+    "en": "Remove: Windows Feedback Hub"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.WindowsFeedbackHub",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-phone",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Связь с телефоном (Phone Link)",
+    "en": "Remove: Phone Link"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.YourPhone",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-zunemusic",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Музыка (Media Player legacy)",
+    "en": "Remove: Zune Music / Media Player"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.ZuneMusic",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-3dviewer",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Просмотр 3D-моделей",
+    "en": "Remove: 3D Viewer"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.Microsoft3DViewer",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-maps",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Карты",
+    "en": "Remove: Maps"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.WindowsMaps",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-print3d",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Печать 3D-моделей",
+    "en": "Remove: Print 3D"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.Print3D",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-mixedreality",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Портал Mixed Reality",
+    "en": "Remove: Mixed Reality Portal"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.MixedReality.Portal",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-quickassist",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Быстрая помощь (Quick Assist)",
+    "en": "Remove: Quick Assist"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.QuickAssist",
+     "optional": true
+    }
+   ],
+   "undo": []
+  },
+  {
+   "id": "debloat-bingweather",
+   "cat": "maintenance",
+   "risk": "safe",
+   "intensity": 1,
+   "reversible": false,
+   "title": {
+    "ru": "Удалить: Погода Bing",
+    "en": "Remove: Bing Weather"
+   },
+   "desc": {
+    "ru": "Удаляет системное приложение UWP. При необходимости можно вернуть через Microsoft Store.",
+    "en": "Removes a UWP system app. Can be restored via Microsoft Store if needed."
+   },
+   "actions": [
+    {
+     "type": "appx",
+     "name": "Microsoft.BingWeather",
+     "optional": true
+    }
+   ],
+   "undo": []
   }
  ]
 }
