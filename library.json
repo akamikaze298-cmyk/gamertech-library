@@ -1,265 +1,265 @@
 {
-  "version": "2.0.0",
-  "apps": [
-    {
-      "id": "chrome",
-      "name": "Google Chrome",
-      "cat": "browser",
-      "desc": {
-        "ru": "Быстрый браузер",
-        "en": "Fast browser"
-      },
-      "url": "https://www.google.com/chrome/"
-    },
-    {
-      "id": "firefox",
-      "name": "Mozilla Firefox",
-      "cat": "browser",
-      "desc": {
-        "ru": "Альтернативный браузер",
-        "en": "Alternative browser"
-      },
-      "url": "https://www.mozilla.org/firefox/new/"
-    },
-    {
-      "id": "steam",
-      "name": "Steam",
-      "cat": "gaming",
-      "desc": {
-        "ru": "Главная платформа игр",
-        "en": "Main gaming platform"
-      },
-      "url": "https://store.steampowered.com/about/"
-    },
-    {
-      "id": "epic",
-      "name": "Epic Games Launcher",
-      "cat": "gaming",
-      "desc": {
-        "ru": "Бесплатные игры каждую неделю",
-        "en": "Free games every week"
-      },
-      "url": "https://store.epicgames.com/download"
-    },
-    {
-      "id": "gog",
-      "name": "GOG Galaxy",
-      "cat": "gaming",
-      "desc": {
-        "ru": "Без DRM, классика",
-        "en": "DRM-free classics"
-      },
-      "url": "https://www.gog.com/galaxy"
-    },
-    {
-      "id": "ubisoft",
-      "name": "Ubisoft Connect",
-      "cat": "gaming",
-      "desc": {
-        "ru": "Игры Ubisoft",
-        "en": "Ubisoft games"
-      },
-      "url": "https://ubisoft-connector.ubisoft.com/"
-    },
-    {
-      "id": "discord",
-      "name": "Discord",
-      "cat": "social",
-      "desc": {
-        "ru": "Общение с командой",
-        "en": "Team chat"
-      },
-      "url": "https://discord.com/download"
-    },
-    {
-      "id": "obs",
-      "name": "OBS Studio",
-      "cat": "media",
-      "desc": {
-        "ru": "Запись и стримы",
-        "en": "Recording & streaming"
-      },
-      "url": "https://obsproject.com/download"
-    },
-    {
-      "id": "7zip",
-      "name": "7-Zip",
-      "cat": "tools",
-      "desc": {
-        "ru": "Архиватор",
-        "en": "Archiver"
-      },
-      "url": "https://www.7-zip.org/download.html"
-    },
-    {
-      "id": "vc-redist-x64",
-      "name": "VC++ Redist 2015-2022 x64",
-      "cat": "runtime",
-      "desc": {
-        "ru": "ОБЯЗАТЕЛЬНО для большинства игр",
-        "en": "REQUIRED for most games"
-      },
-      "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
-    },
-    {
-      "id": "vc-redist-x86",
-      "name": "VC++ Redist 2015-2022 x86",
-      "cat": "runtime",
-      "desc": {
-        "ru": "ОБЯЗАТЕЛЬНО для большинства игр",
-        "en": "REQUIRED for most games"
-      },
-      "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
-    },
-    {
-      "id": "dx-runtime",
-      "name": "DirectX End-User Runtimes",
-      "cat": "runtime",
-      "url": "https://www.microsoft.com/download/details.aspx?id=35",
-      "desc": {
-        "ru": "Старые DX-библиотеки для игр",
-        "en": "Legacy DX libraries for games"
-      }
-    },
-    {
-      "id": "cpuz",
-      "name": "CPU-Z",
-      "cat": "tools",
-      "desc": {
-        "ru": "Информация о CPU/RAM",
-        "en": "CPU/RAM info"
-      },
-      "url": "https://www.cpuid.com/softwares/cpu-z.html"
-    },
-    {
-      "id": "gpuz",
-      "name": "GPU-Z",
-      "cat": "tools",
-      "desc": {
-        "ru": "Информация о видеокарте",
-        "en": "GPU info"
-      },
-      "url": "https://www.techpowerup.com/gpuz/"
-    },
-    {
-      "id": "hwinfo",
-      "name": "HWiNFO64",
-      "cat": "tools",
-      "desc": {
-        "ru": "Все датчики системы (температуры, ватты)",
-        "en": "All system sensors (temps, power)"
-      },
-      "url": "https://www.hwinfo.com/download/"
-    },
-    {
-      "id": "afterburner",
-      "name": "MSI Afterburner",
-      "cat": "tools",
-      "desc": {
-        "ru": "Разгон + оверлей FPS",
-        "en": "OC + FPS overlay"
-      },
-      "url": "https://www.msi.com/Landing/afterburner/graphics-cards"
-    },
-    {
-      "id": "everything",
-      "name": "Everything",
-      "cat": "tools",
-      "desc": {
-        "ru": "Мгновенный поиск файлов",
-        "en": "Instant file search"
-      },
-      "url": "https://www.voidtools.com/downloads/"
-    },
-    {
-      "id": "vlc",
-      "name": "VLC",
-      "cat": "media",
-      "desc": {
-        "ru": "Видеоплеер",
-        "en": "Video player"
-      },
-      "url": "https://www.videolan.org/vlc/"
-    },
-    {
-      "id": "potplayer",
-      "name": "PotPlayer",
-      "cat": "media",
-      "desc": {
-        "ru": "Продвинутый плеер",
-        "en": "Advanced player"
-      },
-      "url": "https://potplayer.daum.net/"
-    },
-    {
-      "id": "sharex",
-      "name": "ShareX",
-      "cat": "tools",
-      "desc": {
-        "ru": "Скриншоты и запись экрана",
-        "en": "Screenshots & screen record"
-      },
-      "url": "https://getsharex.com/"
-    },
-    {
-      "id": "notepadpp",
-      "name": "Notepad++",
-      "cat": "tools",
-      "desc": {
-        "ru": "Продвинутый блокнот",
-        "en": "Advanced editor"
-      },
-      "url": "https://notepad-plus-plus.org/downloads/"
-    },
-    {
-      "id": "git",
-      "name": "Git",
-      "cat": "dev",
-      "desc": {
-        "ru": "Система контроля версий",
-        "en": "Version control"
-      },
-      "url": "https://git-scm.com/downloads"
-    },
-    {
-      "id": "nodejs",
-      "name": "Node.js LTS",
-      "cat": "dev",
-      "desc": {
-        "ru": "JavaScript runtime",
-        "en": "JavaScript runtime"
-      },
-      "url": "https://nodejs.org/en/download"
-    },
-    {
-      "id": "amd-chipset",
-      "name": "AMD Chipset Drivers",
-      "cat": "driver",
-      "url": "https://www.amd.com/en/support",
-      "desc": {
-        "ru": "Драйвер чипсета для AM5 — с сайта AMD (ручная установка)",
-        "en": "AM5 chipset driver — from AMD site (manual)"
-      }
-    },
-    {
-      "id": "amd-adrenalin",
-      "name": "AMD Adrenalin (RX 6800 XT)",
-      "cat": "driver",
-      "url": "https://www.amd.com/en/support",
-      "desc": {
-        "ru": "Драйвер видеокарты с сайта AMD",
-        "en": "GPU driver from AMD site"
-      }
-    },
-    {
-      "id": "nvidia-driver",
-      "name": "NVIDIA Driver",
-      "cat": "driver",
-      "url": "https://www.nvidia.com/Download/index.aspx",
-      "desc": {
-        "ru": "Драйвер для карт NVIDIA",
-        "en": "Driver for NVIDIA cards"
-      }
-    }
-  ]
+    "version": "2.1.0",
+    "apps": [
+        {
+            "id": "chrome",
+            "name": "Google Chrome",
+            "cat": "browser",
+            "desc": {
+                "ru": "Быстрый браузер",
+                "en": "Fast browser"
+            },
+            "url": "https://www.google.com/chrome/"
+        },
+        {
+            "id": "firefox",
+            "name": "Mozilla Firefox",
+            "cat": "browser",
+            "desc": {
+                "ru": "Альтернативный браузер",
+                "en": "Alternative browser"
+            },
+            "url": "https://www.mozilla.org/firefox/new/"
+        },
+        {
+            "id": "steam",
+            "name": "Steam",
+            "cat": "gaming",
+            "desc": {
+                "ru": "Главная платформа игр",
+                "en": "Main gaming platform"
+            },
+            "url": "https://store.steampowered.com/about/"
+        },
+        {
+            "id": "epic",
+            "name": "Epic Games Launcher",
+            "cat": "gaming",
+            "desc": {
+                "ru": "Бесплатные игры каждую неделю",
+                "en": "Free games every week"
+            },
+            "url": "https://store.epicgames.com/download"
+        },
+        {
+            "id": "gog",
+            "name": "GOG Galaxy",
+            "cat": "gaming",
+            "desc": {
+                "ru": "Без DRM, классика",
+                "en": "DRM-free classics"
+            },
+            "url": "https://www.gog.com/galaxy"
+        },
+        {
+            "id": "ubisoft",
+            "name": "Ubisoft Connect",
+            "cat": "gaming",
+            "desc": {
+                "ru": "Игры Ubisoft",
+                "en": "Ubisoft games"
+            },
+            "url": "https://ubisoft-connector.ubisoft.com/"
+        },
+        {
+            "id": "discord",
+            "name": "Discord",
+            "cat": "social",
+            "desc": {
+                "ru": "Общение с командой",
+                "en": "Team chat"
+            },
+            "url": "https://discord.com/download"
+        },
+        {
+            "id": "obs",
+            "name": "OBS Studio",
+            "cat": "media",
+            "desc": {
+                "ru": "Запись и стримы",
+                "en": "Recording & streaming"
+            },
+            "url": "https://obsproject.com/download"
+        },
+        {
+            "id": "7zip",
+            "name": "7-Zip",
+            "cat": "tools",
+            "desc": {
+                "ru": "Архиватор",
+                "en": "Archiver"
+            },
+            "url": "https://www.7-zip.org/download.html"
+        },
+        {
+            "id": "vc-redist-x64",
+            "name": "VC++ Redist 2015-2022 x64",
+            "cat": "runtime",
+            "desc": {
+                "ru": "ОБЯЗАТЕЛЬНО для большинства игр",
+                "en": "REQUIRED for most games"
+            },
+            "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+        },
+        {
+            "id": "vc-redist-x86",
+            "name": "VC++ Redist 2015-2022 x86",
+            "cat": "runtime",
+            "desc": {
+                "ru": "ОБЯЗАТЕЛЬНО для большинства игр",
+                "en": "REQUIRED for most games"
+            },
+            "url": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist"
+        },
+        {
+            "id": "dx-runtime",
+            "name": "DirectX End-User Runtimes",
+            "cat": "runtime",
+            "url": "https://www.microsoft.com/download/details.aspx?id=35",
+            "desc": {
+                "ru": "Старые DX-библиотеки для игр",
+                "en": "Legacy DX libraries for games"
+            }
+        },
+        {
+            "id": "cpuz",
+            "name": "CPU-Z",
+            "cat": "tools",
+            "desc": {
+                "ru": "Информация о CPU/RAM",
+                "en": "CPU/RAM info"
+            },
+            "url": "https://www.cpuid.com/softwares/cpu-z.html"
+        },
+        {
+            "id": "gpuz",
+            "name": "GPU-Z",
+            "cat": "tools",
+            "desc": {
+                "ru": "Информация о видеокарте",
+                "en": "GPU info"
+            },
+            "url": "https://www.techpowerup.com/gpuz/"
+        },
+        {
+            "id": "hwinfo",
+            "name": "HWiNFO64",
+            "cat": "tools",
+            "desc": {
+                "ru": "Все датчики системы (температуры, ватты)",
+                "en": "All system sensors (temps, power)"
+            },
+            "url": "https://www.hwinfo.com/download/"
+        },
+        {
+            "id": "afterburner",
+            "name": "MSI Afterburner",
+            "cat": "tools",
+            "desc": {
+                "ru": "Разгон + оверлей FPS",
+                "en": "OC + FPS overlay"
+            },
+            "url": "https://www.msi.com/Landing/afterburner/graphics-cards"
+        },
+        {
+            "id": "everything",
+            "name": "Everything",
+            "cat": "tools",
+            "desc": {
+                "ru": "Мгновенный поиск файлов",
+                "en": "Instant file search"
+            },
+            "url": "https://www.voidtools.com/downloads/"
+        },
+        {
+            "id": "vlc",
+            "name": "VLC",
+            "cat": "media",
+            "desc": {
+                "ru": "Видеоплеер",
+                "en": "Video player"
+            },
+            "url": "https://www.videolan.org/vlc/"
+        },
+        {
+            "id": "potplayer",
+            "name": "PotPlayer",
+            "cat": "media",
+            "desc": {
+                "ru": "Продвинутый плеер",
+                "en": "Advanced player"
+            },
+            "url": "https://potplayer.daum.net/"
+        },
+        {
+            "id": "sharex",
+            "name": "ShareX",
+            "cat": "tools",
+            "desc": {
+                "ru": "Скриншоты и запись экрана",
+                "en": "Screenshots & screen record"
+            },
+            "url": "https://getsharex.com/"
+        },
+        {
+            "id": "notepadpp",
+            "name": "Notepad++",
+            "cat": "tools",
+            "desc": {
+                "ru": "Продвинутый блокнот",
+                "en": "Advanced editor"
+            },
+            "url": "https://notepad-plus-plus.org/downloads/"
+        },
+        {
+            "id": "git",
+            "name": "Git",
+            "cat": "dev",
+            "desc": {
+                "ru": "Система контроля версий",
+                "en": "Version control"
+            },
+            "url": "https://git-scm.com/downloads"
+        },
+        {
+            "id": "nodejs",
+            "name": "Node.js LTS",
+            "cat": "dev",
+            "desc": {
+                "ru": "JavaScript runtime",
+                "en": "JavaScript runtime"
+            },
+            "url": "https://nodejs.org/en/download"
+        },
+        {
+            "id": "amd-chipset",
+            "name": "AMD Chipset Drivers",
+            "cat": "driver",
+            "url": "https://www.amd.com/en/support",
+            "desc": {
+                "ru": "Драйвер чипсета для AM5 — с сайта AMD (ручная установка)",
+                "en": "AM5 chipset driver — from AMD site (manual)"
+            }
+        },
+        {
+            "id": "amd-adrenalin",
+            "name": "AMD Adrenalin (RX 6800 XT)",
+            "cat": "driver",
+            "url": "https://www.amd.com/en/support",
+            "desc": {
+                "ru": "Драйвер видеокарты с сайта AMD",
+                "en": "GPU driver from AMD site"
+            }
+        },
+        {
+            "id": "nvidia-driver",
+            "name": "NVIDIA Driver",
+            "cat": "driver",
+            "url": "https://www.nvidia.com/Download/index.aspx",
+            "desc": {
+                "ru": "Драйвер для карт NVIDIA",
+                "en": "Driver for NVIDIA cards"
+            }
+        }
+    ]
 }
